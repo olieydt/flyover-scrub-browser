@@ -204,6 +204,9 @@ export function App() {
               <a href="https://github.com/lizTheDeveloper" rel="noreferrer" target="_blank">@lizTheDeveloper</a>.
             </p>
           </details>
+          <p className="source">
+            <a href="https://github.com/olieydt/flyover-scrub-browser" rel="noreferrer" target="_blank">Source code</a>
+          </p>
         </footer>
       </main>
     </div>

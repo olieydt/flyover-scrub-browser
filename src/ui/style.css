@@ -81,6 +81,9 @@ summary { cursor: pointer; width: fit-content; }
 summary:hover { color: var(--text); }
 details p { max-width: 64ch; margin-top: 14px; text-wrap: pretty; }
 details a { color: var(--name); text-underline-offset: 3px; }
+.source { margin: 0; font-size: 14px; }
+.source a { color: var(--dim); text-underline-offset: 3px; }
+.source a:hover { color: var(--text); }
 :focus-visible { outline-offset: -3px !important; }
 
 .row { display: flex; justify-content: space-between; gap: 20px; }
