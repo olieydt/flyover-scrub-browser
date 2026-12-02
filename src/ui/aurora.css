@@ -1,0 +1,11 @@
+.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; animation: aurora-in 2.5s ease-out; }
+.aurora > * { position: absolute; }
+.aurora-cloud { border-radius: 50%; background: radial-gradient(closest-side, rgb(66 110 172 / 0.2), transparent); animation: aurora-cloud 45s ease-in-out infinite; }
+.aurora-streaks { top: -5%; bottom: 0; left: -20%; width: max(140%, 1000px); animation: aurora-drift 40s ease-in-out infinite; }
+.aurora-wave { left: -20%; width: 140%; top: 68%; height: 44%; border-radius: 50%; background: radial-gradient(closest-side, rgb(96 138 196 / 0.15), transparent); transform: rotate(-8deg); animation: aurora-wave 38s ease-in-out infinite; }
+/* Faint noise, so dark gradients don't show steps */
+.aurora-dither { inset: 0; opacity: 0.05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 64px; }
+@keyframes aurora-in { from { opacity: 0; } }
+@keyframes aurora-drift { 0%, 100% { transform: translateX(-6%); opacity: 0.6; } 50% { transform: translateX(6%); opacity: 1; } }
+@keyframes aurora-cloud { 0%, 100% { transform: translate(-6%, 4%); } 50% { transform: translate(6%, -4%) scale(1.15); } }
+@keyframes aurora-wave { 0%, 100% { transform: translate(-12%, 8%) rotate(-8deg); opacity: 0.45; } 50% { transform: translate(10%, -6%) rotate(-12deg); opacity: 1; } }

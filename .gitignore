@@ -1,0 +1,13 @@
+node_modules
+dist
+tests/fixtures
+tests/.out
+.venv
+reference/.venv
+__pycache__
+*.log
+.DS_Store
+test-results
+reference/flyover-scrub/.venv
+.firebase
+firebase-debug.log

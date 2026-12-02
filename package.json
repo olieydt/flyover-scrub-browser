@@ -1,0 +1,36 @@
+{
+  "name": "video-stripper",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "@mediabunny/aac-encoder": "1.66.2",
+    "mediabunny": "1.66.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "playwright": "1.65.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "setup": "reference/setup.sh",
+    "fixtures": "mkdir -p tests/fixtures && (test -f tests/fixtures/speech.wav || say -o tests/fixtures/speech.wav --data-format=LEI16@44100 -f tests/python/speech.txt) && reference/flyover-scrub/.venv/bin/python tests/python/make_fixtures.py",
+    "test": "vitest run",
+    "videos": "reference/flyover-scrub/.venv/bin/python tests/python/make_videos.py",
+    "e2e": "node tests/e2e.mjs && node tests/dev.mjs",
+    "attack": "reference/flyover-scrub/.venv/bin/python tests/python/scrub_wav.py tests/.out/in/mix48000.wav tests/.out/python-scrubbed.wav && reference/flyover-scrub/.venv/bin/python tests/python/attack.py control=tests/.out/in/bg48000.wav original=tests/.out/in/phone.mov python-scrubbed=tests/.out/python-scrubbed.wav site-chrome=tests/.out/chrome/phone.mov.scrubbed.mp4 site-firefox=tests/.out/firefox/hevc44.mp4.scrubbed.mp4",
+    "proof": "npm run fixtures && npm test && npm run build && npm run videos && npm run e2e && npm run attack",
+    "deploy": "firebase deploy --only hosting"
+  }
+}
